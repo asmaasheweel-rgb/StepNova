@@ -1,24 +1,36 @@
+
 {
   "expo": {
     "name": "StepNova",
-    "slug": "StepNova",
+    "slug": "stepnova",
     "version": "1.0.0",
+    "scheme": "stepnova",
     "orientation": "portrait",
-    "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "ios": {
-      "supportsTablet": true
-    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "StepNova needs your location to track activity distance."
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "StepNova needs access to motion data."
+        }
+      ],
+      "expo-notifications"
+    ],
     "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
-      }
+      "package": "com.student.stepnova",
+      "permissions": [
+        "android.permission.ACTIVITY_RECOGNITION"
+      ]
     },
-    "web": {
-      "favicon": "./assets/favicon.png"
+    "ios": {
+      "bundleIdentifier": "com.student.stepnova"
     }
   }
 }
